@@ -305,7 +305,7 @@
           "path": "cap_sharing.session_format_id",
           "type": "number",
           "required": false,
-          "used_in": ["Cap Sharing Details — Training Type"],
+          "used_in": ["Capacity Sharing Details — Training Type"],
           "description": "Training format lookup id (Individual Training vs Group Training). Which block renders is determined by payload shape: group without individual → Group Training; individual without group → Individual Training.",
           "example": 1
         },
@@ -313,7 +313,7 @@
           "path": "cap_sharing.session_type_id",
           "type": "number",
           "required": false,
-          "used_in": ["Cap Sharing Details — Training Type"],
+          "used_in": ["Capacity Sharing Details — Training Type"],
           "description": "Training vs engagement lookup id.",
           "example": 1
         },
@@ -321,7 +321,7 @@
           "path": "cap_sharing.session_length_id",
           "type": "number",
           "required": false,
-          "used_in": ["Cap Sharing Details — Training Type"],
+          "used_in": ["Capacity Sharing Details — Training Type"],
           "description": "1 = Short-term (below 3 months), 2 = Long-term (3 months and more). Degree renders only when session_length_id === 2.",
           "example": 1
         },
@@ -329,7 +329,7 @@
           "path": "cap_sharing.group.trainee_organization_representative",
           "type": "TraineeOrganizationRepresentative[]",
           "required": false,
-          "used_in": ["Cap Sharing Details — Organizations"],
+          "used_in": ["Capacity Sharing Details — Organizations"],
           "description": "STAR join records linking group training to attending institutions. When present with is_attending_organization affirmative, Organizations cards render before Training Details.",
           "example": [
             {
@@ -347,7 +347,7 @@
           "path": "cap_sharing.individual",
           "type": "Individual",
           "required": false,
-          "used_in": ["Cap Sharing Details — Individual Training"],
+          "used_in": ["Capacity Sharing Details — Individual Training"],
           "description": "Individual trainee fields.",
           "example": { "trainee_name": "Jane Doe" }
         },
@@ -355,7 +355,7 @@
           "path": "cap_sharing.training_supervisor",
           "type": "Trainingsupervisor",
           "required": false,
-          "used_in": ["Cap Sharing Details — Training Details"],
+          "used_in": ["Capacity Sharing Details — Training Details"],
           "description": "Supervisor user object with name and email.",
           "example": {}
         },
@@ -363,7 +363,7 @@
           "path": "cap_sharing.start_date",
           "type": "string | Date",
           "required": false,
-          "used_in": ["Cap Sharing Details — Training Details"],
+          "used_in": ["Capacity Sharing Details — Training Details"],
           "description": "Training start date.",
           "example": "25/05/2025"
         },
@@ -371,7 +371,7 @@
           "path": "cap_sharing.end_date",
           "type": "string | Date",
           "required": false,
-          "used_in": ["Cap Sharing Details — Training Details"],
+          "used_in": ["Capacity Sharing Details — Training Details"],
           "description": "Training end date.",
           "example": "23/06/2025"
         },
@@ -379,7 +379,7 @@
           "path": "cap_sharing.delivery_modality_id",
           "type": "number",
           "required": false,
-          "used_in": ["Cap Sharing Details — Training Details"],
+          "used_in": ["Capacity Sharing Details — Training Details"],
           "description": "Delivery modality lookup (in person, virtual, hybrid). Display uses delivery_modality_label from payload — not resolved from this id in the template.",
           "example": 2
         },
@@ -387,7 +387,7 @@
           "path": "cap_sharing.degree_id",
           "type": "number",
           "required": false,
-          "used_in": ["Cap Sharing Details — Training Type (conditional)"],
+          "used_in": ["Capacity Sharing Details — Training Type (conditional)"],
           "description": "Degree lookup id. Row renders only when session_length_id === 2. Display uses degree_label from payload.",
           "example": 4
         },
@@ -395,7 +395,7 @@
           "path": "cap_sharing.session_format_label",
           "type": "string",
           "required": false,
-          "used_in": ["Cap Sharing Details — Training Type"],
+          "used_in": ["Capacity Sharing Details — Training Type"],
           "description": "PDF display enrichment. Human-readable label for session_format_id (e.g. \"Group training\"). Required for display — template does not map ids to names.",
           "example": "Group training"
         },
@@ -403,7 +403,7 @@
           "path": "cap_sharing.session_type_label",
           "type": "string",
           "required": false,
-          "used_in": ["Cap Sharing Details — Training Type"],
+          "used_in": ["Capacity Sharing Details — Training Type"],
           "description": "PDF display enrichment for session_type_id (e.g. \"Training\", \"Engagement\").",
           "example": "Engagement"
         },
@@ -411,7 +411,7 @@
           "path": "cap_sharing.session_length_label",
           "type": "string",
           "required": false,
-          "used_in": ["Cap Sharing Details — Training Type"],
+          "used_in": ["Capacity Sharing Details — Training Type"],
           "description": "PDF display enrichment for session_length_id (e.g. \"Long-term (3 months and more)\").",
           "example": "Long-term (3 months and more)"
         },
@@ -419,7 +419,7 @@
           "path": "cap_sharing.degree_label",
           "type": "string",
           "required": false,
-          "used_in": ["Cap Sharing Details — Training Type (conditional)"],
+          "used_in": ["Capacity Sharing Details — Training Type (conditional)"],
           "description": "PDF display enrichment for degree_id. Shown only when session_length_id === 2.",
           "example": "Other"
         },
@@ -427,7 +427,7 @@
           "path": "cap_sharing.delivery_modality_label",
           "type": "string",
           "required": false,
-          "used_in": ["Cap Sharing Details — Training Details"],
+          "used_in": ["Capacity Sharing Details — Training Details"],
           "description": "PDF display enrichment for delivery_modality_id (e.g. \"Hybrid\").",
           "example": "Hybrid"
         },
@@ -435,7 +435,7 @@
           "path": "cap_sharing.session_purpose_label",
           "type": "string",
           "required": false,
-          "used_in": ["Cap Sharing Details — Group Training"],
+          "used_in": ["Capacity Sharing Details — Group Training"],
           "description": "PDF display enrichment for group.session_purpose_id.",
           "example": "Other"
         },
@@ -443,7 +443,7 @@
           "path": "cap_sharing.attending_organization_label",
           "type": "string",
           "required": false,
-          "used_in": ["Cap Sharing Details — Group Training"],
+          "used_in": ["Capacity Sharing Details — Group Training"],
           "description": "PDF display enrichment for group.is_attending_organization (e.g. \"Yes\", \"No\").",
           "example": "Yes"
         },
@@ -451,7 +451,7 @@
           "path": "cap_sharing.organization_institutions",
           "type": "Institution[]",
           "required": false,
-          "used_in": ["Cap Sharing Details — Organizations"],
+          "used_in": ["Capacity Sharing Details — Organizations"],
           "description": "PDF enrichment for organization cards (same display fields as results_partners.institutions). Matched to group.trainee_organization_representative by institution_id.",
           "example": [
             {
@@ -467,7 +467,7 @@
           "path": "cap_sharing.gender_label",
           "type": "string",
           "required": false,
-          "used_in": ["Cap Sharing Details — Individual Training"],
+          "used_in": ["Capacity Sharing Details — Individual Training"],
           "description": "PDF display enrichment for individual.gender_id.",
           "example": "Non-binary"
         },
@@ -475,7 +475,7 @@
           "path": "cap_sharing.affiliation_label",
           "type": "string",
           "required": false,
-          "used_in": ["Cap Sharing Details — Individual Training"],
+          "used_in": ["Capacity Sharing Details — Individual Training"],
           "description": "PDF display enrichment for individual.affiliation institution name.",
           "example": "International Center for Tropical Agriculture (CIAT)"
         },
@@ -483,7 +483,7 @@
           "path": "cap_sharing.nationality_label",
           "type": "string",
           "required": false,
-          "used_in": ["Cap Sharing Details — Individual Training"],
+          "used_in": ["Capacity Sharing Details — Individual Training"],
           "description": "PDF display enrichment for individual.nationality country name.",
           "example": "Albania"
         }
@@ -500,7 +500,7 @@
           "path": "results_partners.is_partner_not_applicable",
           "type": "boolean",
           "required": false,
-          "used_in": ["Results Partners section"],
+          "used_in": ["Result Partners section"],
           "description": "When true, hides partner cards and shows “This section is not applicable.”",
           "example": false,
           "not_applicable_example": {
@@ -512,7 +512,7 @@
           "path": "results_partners.institutions",
           "type": "Institution[]",
           "required": false,
-          "used_in": ["Results Partners section"],
+          "used_in": ["Result Partners section"],
           "description": "Partner institutions. Display name resolved from html_full_name, full_name, acronym + name, name, or institution_id.",
           "example": [
             {
@@ -529,7 +529,7 @@
           "path": "results_partners.institutions[].institution_type_name",
           "type": "string",
           "required": false,
-          "used_in": ["Results Partners — Institution type"],
+          "used_in": ["Result Partners — Institution type"],
           "description": "Preferred institution type label. Falls back to institution_type or type.",
           "example": "Other"
         },
@@ -545,7 +545,7 @@
           "path": "results_partners.institutions[].headquarters",
           "type": "string",
           "required": false,
-          "used_in": ["Results Partners — Headquarter"],
+          "used_in": ["Result Partners — Headquarter"],
           "description": "Preferred headquarter label. Falls back to headquarter, country_name, or country.",
           "example": "Netherlands"
         }

@@ -25,7 +25,7 @@ export function ResultsPartnersSection({
     <section
       className={`flex flex-col gap-[10px] ${PARTNER_CARD_WIDTH_CLASS}`}
     >
-      <SectionTitle>Results Partners</SectionTitle>
+      <SectionTitle>Result Partners</SectionTitle>
 
       {isPartnersNotApplicable(data) && (
         <p className="text-[11px]" style={{ color: STAR_COLORS.bodyText }}>

@@ -11,7 +11,7 @@ export interface PolicyCatalogOption {
 /**
  * Implementing organization. STAR's GET returns the junction row
  * (`result_institution_id`, `institution_id`, `institution_role_id`). For the PDF the backend sends
- * the institution data too: flat on the row (same fields as Results Partners) or nested in `institution`.
+ * the institution data too: flat on the row (same fields as Result Partners) or nested in `institution`.
  */
 export interface ImplementingOrganization extends Partial<Institution> {
   result_institution_id?: number | null;
