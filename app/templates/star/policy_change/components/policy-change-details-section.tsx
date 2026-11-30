@@ -63,7 +63,7 @@ function PolicyDetailRows({ data }: Readonly<{ data: PolicyChangePayload }>) {
         {/* Status without an amount still shows as its own row */}
         {!usdAmount && amountStatus && <LabelValueRow label={L.amountStatus} value={amountStatus} />}
         {evidenceStage && (
-          <p className="text-[11px] leading-[1.25] w-full m-0 whitespace-pre-line break-words">
+          <p className="text-[11px] leading-[1.25] w-full m-0 whitespace-pre-line break-words text-justify">
             <span className="font-bold" style={{ color: STAR_COLORS.primaryBlue500 }}>
               {L.evidenceStage}:
             </span>{" "}
