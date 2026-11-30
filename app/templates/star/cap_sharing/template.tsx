@@ -4,6 +4,7 @@ import { PageShell } from "../shared/components/page-shell";
 import { GeneralInformationSection } from "../shared/sections/general_information";
 import {
   AllianceAlignmentSection,
+  CgiarPortfolioContributionSection,
   getPortfolioLabel,
 } from "../shared/sections/alliance_alignment";
 import { ResultsPartnersSection } from "../shared/sections/results_partners";
@@ -41,6 +42,10 @@ export default function CapSharingTemplate({ data }: Readonly<TemplateProps>) {
       <IpRightsSection
         data={payload?.ip_rights}
         indicatorId={general?.indicator_id}
+      />
+      <CgiarPortfolioContributionSection
+        data={payload?.alliance_alignment}
+        reportingYear={general?.year}
       />
     </PageShell>
   );

@@ -12,7 +12,13 @@
     "result_code": 9150,
     "result_type": "Innovation Development",
     "generated_at": "Monday, June 1st, 2026, at 14:30 CET",
-    "main_contact_display": "Fernando Arango Suelto (f.arango@cgiar.org)"
+    "main_contact_display": "Fernando Arango Suelto (f.arango@cgiar.org)",
+    "status": {
+      "status_name": "Submitted",
+      "status_description": "This result has been submitted and is awaiting review in STAR.",
+      "status_border_color": "#7C9CB9",
+      "status_text_color": "#153C71"
+    }
   },
   "alliance_alignment": {
     "indicator_id": 2,

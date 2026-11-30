@@ -14,12 +14,10 @@ import {
   getContractDisplayRows,
   getContractTitle,
   hasAllianceAlignmentContent,
-  isPoolFundingContributor,
-  POOL_FUNDING_TAG_LABEL,
 } from "./rules";
 import { LeverIcon } from "../../components/lever-icon";
 import { SectionTitle, SubSectionBlock } from "../../components/section-title";
-import { InfoCard, PoolFundingBadge, PrimaryBadge } from "../../components/info-card";
+import { InfoCard, PrimaryBadge } from "../../components/info-card";
 import { STAR_COLORS } from "../../tokens";
 
 /** Figma content width (Page 111) inside 37px horizontal margins */
@@ -133,15 +131,14 @@ function ContractCard({
 }: Readonly<{ payload: AllianceAlignmentPayload; contract: Contract }>) {
   const rows = getContractDisplayRows(payload, contract);
   const isPrimary = contract.is_primary === true;
-  const isPoolFunding = isPoolFundingContributor(contract);
 
   return (
     <InfoCard className={CONTENT_WIDTH_CLASS}>
       <div className="flex flex-col gap-2">
-        {(isPrimary || isPoolFunding) && (
+        {/* "Contributing to CGIAR Portfolio" moved to its own box at the end of the PDF */}
+        {isPrimary && (
           <div className="flex flex-wrap items-center gap-1.5">
-            {isPrimary && <PrimaryBadge />}
-            {isPoolFunding && <PoolFundingBadge label={POOL_FUNDING_TAG_LABEL} />}
+            <PrimaryBadge />
           </div>
         )}
         <CardTitle>{getContractTitle(payload, contract)}</CardTitle>

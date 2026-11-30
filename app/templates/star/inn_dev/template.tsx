@@ -4,6 +4,7 @@ import { PageShell } from "../shared/components/page-shell";
 import { GeneralInformationSection } from "../shared/sections/general_information";
 import {
   AllianceAlignmentSection,
+  CgiarPortfolioContributionSection,
   getPortfolioLabel,
 } from "../shared/sections/alliance_alignment";
 import { ResultsPartnersSection } from "../shared/sections/results_partners";
@@ -27,6 +28,7 @@ export default function InnDevTemplate({ data }: Readonly<TemplateProps>) {
       resultCode={general?.result_code}
       indicator={general?.result_type}
       generatedAt={general?.generated_at}
+      status={general?.status}
     >
       <GeneralInformationSection
         data={general}
@@ -40,6 +42,10 @@ export default function InnDevTemplate({ data }: Readonly<TemplateProps>) {
       <IpRightsSection
         data={payload?.ip_rights}
         indicatorId={general?.indicator_id}
+      />
+      <CgiarPortfolioContributionSection
+        data={payload?.alliance_alignment}
+        reportingYear={general?.year}
       />
     </PageShell>
   );
