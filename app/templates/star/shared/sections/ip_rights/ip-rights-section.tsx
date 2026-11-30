@@ -44,7 +44,7 @@ function QuestionLabel({ children }: Readonly<{ children: string }>) {
 function AnswerText({ children }: Readonly<{ children: string }>) {
   return (
     <p
-      className="text-[11px] leading-[1.25] break-words m-0"
+      className="text-[11px] leading-[1.25] break-words m-0 text-justify"
       style={{ color: STAR_COLORS.bodyText }}
     >
       {children}

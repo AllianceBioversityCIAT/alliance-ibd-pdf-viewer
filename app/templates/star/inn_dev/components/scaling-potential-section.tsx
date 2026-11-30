@@ -34,7 +34,7 @@ function ScalingQuestionGroup({
   if (rows.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-[10px]">
+    <div className="flex flex-col gap-[10px]" data-paginator-block>
       <FieldLabel label={title} />
       {/* Wider question column: long questions wrap less, the 5-square score fits easily */}
       <DataTable rows={rows} labelColumnClass="shrink-0 w-[60%]" />
@@ -58,7 +58,7 @@ function ExpansionPotentialQuestion({
         {`Is there potential for actors, such as fellow researchers or policymakers, to expand the innovation more generally in new contexts and for new purposes?`}
       </p>
       <p
-        className="text-[11px] leading-[1.25] break-words m-0"
+        className="text-[11px] leading-[1.25] break-words m-0 text-justify"
         style={{ color: STAR_COLORS.bodyText }}
       >
         {answer}
@@ -88,7 +88,8 @@ export function ScalingPotentialSection({
   if (!hasScaleContent && !hasExpansion) return null;
 
   return (
-    <SubSectionBlock title="Scaling Potential" paginatorBlock>
+    // Not atomic: each group (label + table) is its own block
+    <SubSectionBlock title="Scaling Potential">
       <div className="flex flex-col gap-[18px]">
         <ScalingQuestionGroup
           title="Formulation"

@@ -113,7 +113,7 @@ function EvidenceCard({
         </div>
 
         {shouldShowEvidenceDescription(evidence) && (
-          <p className="text-[11px] leading-[1.25] m-0 break-words">
+          <p className="text-[11px] leading-[1.25] m-0 break-words text-justify">
             <span className="font-bold" style={{ color: STAR_COLORS.primaryBlue500 }}>
               Evidence description:
             </span>{" "}

@@ -44,7 +44,7 @@ export function CapSharingDetailsSection({
 
   return (
     <section className="flex flex-col gap-4 w-full">
-      <SectionTitle>CapSharing Details</SectionTitle>
+      <SectionTitle>Capacity Sharing Details</SectionTitle>
 
       {shouldRenderTrainingType(data) && trainingTypeRows.length > 0 && (
         <div className="flex flex-col gap-2.5" data-paginator-block>

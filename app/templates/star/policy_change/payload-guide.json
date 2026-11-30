@@ -470,7 +470,7 @@
             "Policy Change Details",
             "Linked Results card"
           ],
-          "description": "Same shape as innovation_development, for the linked Innovation Use result."
+          "description": "Same shape as innovation_development (including optional pdf_url, any platform: STAR, TIP, PRMS, AICCRA), for the linked Innovation Use result."
         }
       ],
       "visibility": {
@@ -492,7 +492,7 @@
           "type": "boolean",
           "required": false,
           "used_in": [
-            "Results Partners section"
+            "Result Partners section"
           ],
           "description": "When true, hides partner cards and shows “This section is not applicable.”",
           "example": false,
@@ -506,7 +506,7 @@
           "type": "Institution[]",
           "required": false,
           "used_in": [
-            "Results Partners section"
+            "Result Partners section"
           ],
           "description": "Partner institutions. Display name resolved from html_full_name, full_name, acronym + name, name, or institution_id.",
           "example": [
@@ -525,7 +525,7 @@
           "type": "string",
           "required": false,
           "used_in": [
-            "Results Partners — Institution type"
+            "Result Partners — Institution type"
           ],
           "description": "Preferred institution type label. Falls back to institution_type or type.",
           "example": "Other"
@@ -535,7 +535,7 @@
           "type": "string",
           "required": false,
           "used_in": [
-            "Results Partners — Headquarter"
+            "Result Partners — Headquarter"
           ],
           "description": "Preferred headquarter label. Falls back to headquarter, country_name, or country.",
           "example": "Netherlands"

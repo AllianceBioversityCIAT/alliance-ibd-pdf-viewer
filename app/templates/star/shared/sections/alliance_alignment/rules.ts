@@ -1,4 +1,10 @@
-import { getLeverIconUrl, hasArrayItems, hasText, shouldRenderLeverIcon } from "../../utils";
+import {
+  formatPersonName,
+  getLeverIconUrl,
+  hasArrayItems,
+  hasText,
+  shouldRenderLeverIcon,
+} from "../../utils";
 import type {
   AlignmentCatalogItem,
   AllianceAlignmentPayload,
@@ -239,6 +245,49 @@ export function isPoolFundingContributor(contract: Contract): boolean {
   return flag === true || flag === 1 || flag === "1" || flag === "true";
 }
 
+function readFlag(value: unknown): boolean | null {
+  if (value === true || value === 1 || value === "1" || value === "true") return true;
+  if (value === false || value === 0 || value === "0" || value === "false") return false;
+  return null;
+}
+
+/** "Contributing to CGIAR Portfolio" box: only for results reported from this year on. */
+export const CGIAR_PORTFOLIO_BOX_FROM_YEAR = 2026;
+
+/**
+ * Whether the result is marked as contributing to the CGIAR Portfolio.
+ * Result-level `is_pool_funding_contributor` wins; otherwise true when any contract is flagged,
+ * false when contracts carry the flag but none is true, null when there is no flag at all.
+ */
+export function getCgiarPortfolioContribution(
+  payload: AllianceAlignmentPayload | null | undefined,
+): boolean | null {
+  if (!payload || typeof payload !== "object") return null;
+  const resultFlag = readFlag(payload.is_pool_funding_contributor);
+  if (resultFlag !== null) return resultFlag;
+  const flags = (Array.isArray(payload.contracts) ? payload.contracts : [])
+    .filter((c) => c && typeof c === "object")
+    .map((c) => readFlag(c.is_pool_funding_contributor))
+    .filter((f): f is boolean => f !== null);
+  if (flags.length === 0) return null;
+  return flags.some(Boolean);
+}
+
+/** Reporting year as a number ("2026" → 2026), or null. */
+function toYear(value: unknown): number | null {
+  const n = typeof value === "number" ? value : Number(String(value ?? "").trim());
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+
+export function shouldRenderCgiarPortfolioBox(
+  payload: AllianceAlignmentPayload | null | undefined,
+  reportingYear: unknown,
+): boolean {
+  const year = toYear(reportingYear);
+  if (year === null || year < CGIAR_PORTFOLIO_BOX_FROM_YEAR) return false;
+  return getCgiarPortfolioContribution(payload) !== null;
+}
+
 export function getContractEndDate(contract: Contract): string | null {
   return firstText(contract.end_date, contract.endDateGlobal);
 }
@@ -277,7 +326,9 @@ export function getContractDisplayRows(
   const legacyDates = payload.contract_dates?.[contract.contract_id];
 
   const pi = firstText(contract.project_lead_description, payload.contract_pi?.[contract.contract_id]);
-  if (pi) rows.push({ label: "Principal investigator", value: pi });
+  // Same name format as Main contact person ("First Last")
+  const piName = formatPersonName(pi);
+  if (piName) rows.push({ label: "Principal investigator", value: piName });
 
   const start = firstText(contract.start_date, legacyDates?.start_date);
   if (start) rows.push({ label: "Start date", value: start });
@@ -285,8 +336,7 @@ export function getContractDisplayRows(
   const end = firstText(getContractEndDate(contract), legacyDates?.end_date);
   if (end) rows.push({ label: "End date", value: end });
 
-  const status = text(contract.contract_status);
-  if (status) rows.push({ label: "Contract status", value: status });
+  // Contract status is not shown in the PDF (feedback); the CGIAR Portfolio box at the end replaces that row
 
   return rows;
 }

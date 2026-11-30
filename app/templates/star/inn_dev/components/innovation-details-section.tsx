@@ -54,7 +54,12 @@ export function InnovationDetailsSection({
       {hasMainContent && (
         <div className="flex flex-col gap-[10px]">
           {plainRows.map((row) => (
-            <LabelValueRow key={row.label} label={row.label} value={row.value} />
+            <LabelValueRow
+              key={row.label}
+              label={row.label}
+              value={row.value}
+              description={row.description}
+            />
           ))}
 
           {shouldRenderReadinessScale(data) && readinessLevel != null && (

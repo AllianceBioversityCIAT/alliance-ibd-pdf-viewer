@@ -105,7 +105,7 @@ function toInstitution(entry: ImplementingOrganization): Institution | null {
 }
 
 /**
- * Results Partners falls back to printing the institution id. Policy never shows ids:
+ * Result Partners falls back to printing the institution id. Policy never shows ids:
  * a row without a real name (only `institution_id`, as STAR's GET returns it) is skipped.
  */
 function hasInstitutionName(institution: Institution): boolean {

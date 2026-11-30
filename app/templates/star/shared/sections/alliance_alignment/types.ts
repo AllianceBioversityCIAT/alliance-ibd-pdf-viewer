@@ -165,6 +165,8 @@ export interface AlignmentCatalogItem {
 /** STAR backend interface (`GET /api/results/:id/alignments`). */
 export interface GetAllianceAlignment {
   contracts?: Contract[];
+  /** Optional result-level "Contributing to CGIAR Portfolio" flag. When absent, derived from contracts. */
+  is_pool_funding_contributor?: boolean | number | string | null;
 
   /** Contribution to SDG — every indicator except OICR (5) */
   result_sdgs?: GetSdgs[];

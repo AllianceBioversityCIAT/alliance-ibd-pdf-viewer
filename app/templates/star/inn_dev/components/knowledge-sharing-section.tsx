@@ -28,7 +28,7 @@ function KnowledgeSharingQuestionBlock({
         {question}
       </p>
       <p
-        className="text-[11px] leading-[1.25] break-words m-0"
+        className="text-[11px] leading-[1.25] break-words m-0 text-justify"
         style={{ color: STAR_COLORS.bodyText }}
       >
         {answer}
@@ -62,7 +62,8 @@ export function KnowledgeSharingSection({
   const linkedResults = form ? getRenderableLinkedResults(form) : [];
 
   return (
-    <SubSectionBlock title="Knowledge Sharing" paginatorBlock>
+    // Not atomic: each question block moves on its own, so a long section never leaves a blank page
+    <SubSectionBlock title="Knowledge Sharing">
       <div className="flex flex-col gap-[10px]">
         <KnowledgeSharingQuestionBlock
           question="Is there potential for fellow researchers or policymakers to adapt and expand your tool or method in new contexts and for new purposes?"

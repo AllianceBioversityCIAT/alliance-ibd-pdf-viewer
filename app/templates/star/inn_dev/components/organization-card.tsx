@@ -2,117 +2,129 @@ import type { InnovationDetailsPayload, InstitutionType } from "../types";
 import {
   getKnownOrganizationName,
   getOrganizationCustomName,
-  getOrganizationNumberLabel,
   getOrganizationSubtypeDescription,
   getOrganizationSubtypeDisplay,
   getOrganizationTypeDescription,
   getOrganizationTypeDisplay,
   isOrganizationKnown,
 } from "../rules";
-import { InfoCard } from "../../shared/components/info-card";
 import { STAR_COLORS } from "../../shared/tokens";
 
-const CONTENT_WIDTH_CLASS = "w-full max-w-[521px]";
+interface OrganizationView {
+  title: string;
+  /** Muted definition under the title (type description). */
+  description: string | null;
+  subtype: string | null;
+  subtypeDescription: string | null;
+}
 
-function CardNumberLabel({ label }: Readonly<{ label: string }>) {
+function getOrganizationView(
+  payload: InnovationDetailsPayload,
+  entry: InstitutionType,
+): OrganizationView | null {
+  const institutionName = getKnownOrganizationName(payload, entry);
+  if (isOrganizationKnown(entry) && institutionName) {
+    return { title: institutionName, description: null, subtype: null, subtypeDescription: null };
+  }
+
+  const customName = getOrganizationCustomName(entry);
+  const type = getOrganizationTypeDisplay(payload, entry);
+  const subtype = getOrganizationSubtypeDisplay(payload, entry);
+  // A custom name hides the type in the rules; show it as "Other: name", same as Actors
+  const rawTypeId = entry.institution_type_id;
+  const rawTypeLabel =
+    customName && rawTypeId != null ? payload.institution_type_labels?.[rawTypeId]?.trim() : null;
+  const title = [type ?? rawTypeLabel, customName].filter(Boolean).join(": ") || subtype;
+  if (!title) return null;
+
+  return {
+    title,
+    description: type ? getOrganizationTypeDescription(payload, entry) : null,
+    subtype: type ? subtype : null,
+    subtypeDescription: type && subtype ? getOrganizationSubtypeDescription(payload, entry) : null,
+  };
+}
+
+function MutedText({ children }: Readonly<{ children: string }>) {
   return (
     <p
-      className="text-[9px] font-[450] leading-[1.15] uppercase m-0"
-      style={{ color: STAR_COLORS.primaryBlue600 }}
+      className="text-[9.5px] leading-[1.3] break-words m-0 text-justify"
+      style={{ color: STAR_COLORS.greyMuted }}
     >
-      {label}
+      {children}
     </p>
   );
 }
 
-interface InlineFieldProps {
-  label: string;
-  value: string;
-  /** CLARISA description — rendered as "value: description", full width so it can wrap. */
-  description?: string | null;
-}
-
-function InlineField({ label, value, description }: Readonly<InlineFieldProps>) {
-  const layoutClass = description
-    ? "w-full whitespace-normal leading-[1.3]"
-    : "whitespace-nowrap leading-[1.15]";
+function OrganizationRow({ view }: Readonly<{ view: OrganizationView }>) {
   return (
-    <span className={`text-[10px] break-words ${layoutClass}`}>
-      <span className="font-bold" style={{ color: STAR_COLORS.primaryBlue500 }}>
-        {label}:
-      </span>{" "}
-      <span style={{ color: STAR_COLORS.bodyText }}>
-        <span className={description ? "font-semibold" : "font-normal"}>
-          {value}
-        </span>
-        {description && <span className="font-normal">: {description}</span>}
-      </span>
-    </span>
-  );
-}
-
-interface OrganizationCardProps {
-  payload: InnovationDetailsPayload;
-  entry: InstitutionType;
-  index: number;
-}
-
-export function OrganizationCard({
-  payload,
-  entry,
-  index,
-}: Readonly<OrganizationCardProps>) {
-  const known = isOrganizationKnown(entry);
-  const institutionName = getKnownOrganizationName(payload, entry);
-  const customName = getOrganizationCustomName(entry);
-  const organizationType = getOrganizationTypeDisplay(payload, entry);
-  const subtype = getOrganizationSubtypeDisplay(payload, entry);
-
-  if (!institutionName && !customName && !organizationType && !subtype) {
-    return null;
-  }
-
-  const fields: { label: string; value: string; description?: string | null }[] = [];
-
-  if (known && institutionName) {
-    fields.push({ label: "Organization", value: institutionName });
-  } else {
-    if (customName) {
-      fields.push({ label: "Name", value: customName });
-    }
-    if (organizationType) {
-      fields.push({
-        label: "Organization type",
-        value: organizationType,
-        description: getOrganizationTypeDescription(payload, entry),
-      });
-    }
-    if (subtype) {
-      fields.push({
-        label: "Organization subtype",
-        value: subtype,
-        description: getOrganizationSubtypeDescription(payload, entry),
-      });
-    }
-  }
-
-  return (
-    <InfoCard className={CONTENT_WIDTH_CLASS}>
-      <div className="flex flex-col gap-[11px]">
-        <CardNumberLabel label={getOrganizationNumberLabel(index)} />
-        <div className="flex flex-row flex-wrap items-baseline gap-x-6 gap-y-1">
-          {fields.map((field) => (
-            <InlineField
-              key={field.label}
-              label={field.label}
-              value={field.value}
-              description={field.description}
-            />
-          ))}
+    <div className="flex flex-col gap-[2px] min-w-0">
+      <p
+        className="text-[11px] font-semibold leading-[1.2] break-words m-0"
+        style={{ color: STAR_COLORS.cardTitle }}
+      >
+        {view.title}
+      </p>
+      {view.description && <MutedText>{view.description}</MutedText>}
+      {view.subtype && (
+        <div
+          className="flex flex-col gap-[1px] mt-[3px] pl-[8px] border-l-2"
+          style={{ borderColor: STAR_COLORS.lightBlue300 }}
+        >
+          <p className="text-[10px] leading-[1.25] break-words m-0">
+            <span className="font-bold" style={{ color: STAR_COLORS.primaryBlue500 }}>
+              Sub-type:
+            </span>{" "}
+            <span className="font-semibold" style={{ color: STAR_COLORS.bodyText }}>
+              {view.subtype}
+            </span>
+          </p>
+          {view.subtypeDescription && <MutedText>{view.subtypeDescription}</MutedText>}
         </div>
-      </div>
-    </InfoCard>
+      )}
+    </div>
   );
 }
 
-export { CONTENT_WIDTH_CLASS as ORGANIZATION_CARD_WIDTH_CLASS };
+interface OrganizationListProps {
+  payload: InnovationDetailsPayload;
+  entries: InstitutionType[];
+}
+
+/**
+ * Organizations as one list: full-width rows that read as a single card, separated by thin lines.
+ * Each row is its own paginator block, so a long list can still break between rows.
+ */
+export function OrganizationList({ payload, entries }: Readonly<OrganizationListProps>) {
+  const views = entries
+    .filter((entry) => entry && typeof entry === "object")
+    .map((entry, index) => ({
+      key: String(entry.result_institution_type_id ?? `${entry.institution_id}-${index}`),
+      view: getOrganizationView(payload, entry),
+    }))
+    .filter((item): item is { key: string; view: OrganizationView } => item.view !== null);
+
+  if (views.length === 0) return null;
+
+  return (
+    <div className="flex flex-col w-full">
+      {views.map((item, i) => {
+        const first = i === 0;
+        const last = i === views.length - 1;
+        return (
+          <div
+            key={item.key}
+            data-paginator-block
+            className={`py-[9px] px-[14px] ${first ? "rounded-t-[10px]" : ""} ${last ? "rounded-b-[10px]" : ""}`}
+            style={{
+              backgroundColor: STAR_COLORS.cardBg,
+              borderTop: first ? undefined : `1px solid ${STAR_COLORS.white}`,
+            }}
+          >
+            <OrganizationRow view={item.view} />
+          </div>
+        );
+      })}
+    </div>
+  );
+}

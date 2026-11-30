@@ -81,7 +81,7 @@ export function ReadinessLevelScale({
           )}
           {description && (
             <p
-              className="text-[10px] font-normal leading-[1.35] m-0"
+              className="text-[10px] font-normal leading-[1.35] m-0 text-justify"
               style={{ color: STAR_COLORS.grey700 }}
             >
               {description}

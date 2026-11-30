@@ -28,6 +28,42 @@ export function normalizeHttpUrl(value: unknown): string | null {
   return /^https?:\/\/\S+$/i.test(url) ? url : null;
 }
 
+/** "GRESPAN" → "Grespan"; mixed-case tokens ("McDonald", "de") are kept as they are. */
+function fixAllCapsToken(token: string): string {
+  if (token.length < 2 || token !== token.toUpperCase() || token === token.toLowerCase()) return token;
+  return token
+    .toLowerCase()
+    .replace(/(^|[-'])(\p{L})/gu, (_m, sep: string, ch: string) => sep + ch.toUpperCase());
+}
+
+/**
+ * One display format for Alliance staff names: "First Last".
+ * "Grespan, Gabriele" → "Gabriele Grespan"; "GRESPAN, GABRIELE" → "Gabriele Grespan".
+ * Anything that does not look like "Last, First" (several commas, digits, @) is only trimmed.
+ */
+export function formatPersonName(value: unknown): string | null {
+  if (!hasText(value)) return null;
+  let name = value.trim().replace(/\s+/g, " ");
+  if (/[\d@]/.test(name)) return name;
+  const parts = name.split(",").map((p) => p.trim());
+  if (parts.length === 2 && parts[0] && parts[1]) name = `${parts[1]} ${parts[0]}`;
+  else if (parts.length > 2) return name;
+  return name.split(" ").map(fixAllCapsToken).join(" ");
+}
+
+/**
+ * Main contact "Name (email)": formats the name part with formatPersonName, keeps the email.
+ * A bare email or any other shape is only trimmed.
+ */
+export function formatContactDisplay(value: unknown): string | null {
+  if (!hasText(value)) return null;
+  const raw = value.trim();
+  const match = /^(.*?)\s*\(([^()]*@[^()]*)\)\s*$/.exec(raw);
+  if (!match) return raw.includes("@") ? raw : (formatPersonName(raw) ?? raw);
+  const name = formatPersonName(match[1]);
+  return name ? `${name} (${match[2].trim()})` : match[2].trim();
+}
+
 export function hasArrayItems<T>(value: T[] | null | undefined): boolean {
   return Array.isArray(value) && value.length > 0;
 }

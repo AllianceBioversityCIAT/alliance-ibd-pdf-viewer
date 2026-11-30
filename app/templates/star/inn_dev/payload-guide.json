@@ -602,7 +602,7 @@
     },
     "results_partners": {
       "interface": "ResultsPartners",
-      "note": "Reuse shared STAR Results Partners section."
+      "note": "Reuse shared STAR Result Partners section."
     },
     "geographic_scope": {
       "interface": "GeographicScope",

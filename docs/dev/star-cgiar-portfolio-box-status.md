@@ -1,0 +1,25 @@
+# STAR: CGIAR Portfolio box and result status alignment
+
+## Feedback
+
+- "Contributing to CGIAR Portfolio": remove it from the Alliance Alignment project box. Add a separate box at the end of the document showing whether the result is marked as contributing. Show it only for 2026 results.
+- Result status shows in Capacity Sharing but not in Innovation Development. Check whether that is intended.
+
+## What changed
+
+- The `Contributing to CGIAR Portfolio` pill is removed from the Contributing Projects cards. `PoolFundingBadge` was deleted (no other use).
+- The "Contract status" row is removed from the Contributing Projects cards too (feedback).
+- New shared `CgiarPortfolioContributionSection` (`shared/sections/alliance_alignment/cgiar-portfolio-contribution-section.tsx`), rendered last in `cap_sharing`, `inn_dev` and `policy_change`. It shows the title "Contributing to CGIAR Portfolio" and a card with "Is this result contributing to the CGIAR Portfolio? Yes/No".
+- Rules (`alliance_alignment/rules.ts`):
+  - `getCgiarPortfolioContribution`: the result-level `alliance_alignment.is_pool_funding_contributor` wins if sent. Otherwise the value is Yes when any contract is flagged, No when contracts carry the flag but none is true, and null when there is no flag.
+  - `shouldRenderCgiarPortfolioBox`: `general_information.year >= CGIAR_PORTFOLIO_BOX_FROM_YEAR` (2026) and a non-null value.
+- **Status**: this was not intended. The `inn_dev` template did not pass `status` to `PageShell`, which `cap_sharing` and `policy_change` already did. Fixed, and the inn_dev demo now has a status ("Submitted").
+
+## Decisions
+
+- "Only for 2026 results" is implemented as year **2026 or later**, because the CGIAR portfolio runs 2026–2030. For exactly 2026, change the check in `shouldRenderCgiarPortfolioBox`.
+
+## Validation
+
+- `tsc --noEmit` and `eslint` pass.
+- Policy demo (year 2026): the box shows at the end with "Yes". Inn_dev demo (year 2025): no box. Inn_dev header shows the SUBMITTED status and its note.

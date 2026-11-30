@@ -1,4 +1,4 @@
-import { hasArrayItems, hasText } from "../../utils";
+import { formatContactDisplay, hasArrayItems, hasText } from "../../utils";
 import type { GeneralInformationPayload } from "./types";
 
 export function resolveContactUserId(
@@ -63,7 +63,8 @@ export function getMainContactDisplay(
 ): string | null {
   if (!payload) return null;
   if (hasText(payload.main_contact_display)) {
-    return payload.main_contact_display!.trim();
+    // Same name format as Principal investigator ("First Last")
+    return formatContactDisplay(payload.main_contact_display);
   }
   return resolveContactUserId(payload);
 }

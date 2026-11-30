@@ -4,6 +4,7 @@ import { PageShell } from "../shared/components/page-shell";
 import { GeneralInformationSection } from "../shared/sections/general_information";
 import {
   AllianceAlignmentSection,
+  CgiarPortfolioContributionSection,
   getPortfolioLabel,
 } from "../shared/sections/alliance_alignment";
 import { ResultsPartnersSection } from "../shared/sections/results_partners";
@@ -38,6 +39,10 @@ export default function PolicyChangeTemplate({ data }: Readonly<TemplateProps>) 
       <ResultsPartnersSection data={payload?.results_partners} />
       <GeographicScopeSection data={payload?.geographic_scope} />
       <EvidenceSection data={payload?.evidence} />
+      <CgiarPortfolioContributionSection
+        data={payload?.alliance_alignment}
+        reportingYear={general?.year}
+      />
     </PageShell>
   );
 }

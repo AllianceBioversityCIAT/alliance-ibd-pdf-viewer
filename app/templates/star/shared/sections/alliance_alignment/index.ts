@@ -1,4 +1,5 @@
 export { AllianceAlignmentSection } from "./alliance-alignment-section";
+export { CgiarPortfolioContributionSection } from "./cgiar-portfolio-contribution-section";
 export type {
   AlignmentCatalogItem,
   AllianceAlignmentPayload,
@@ -50,6 +51,9 @@ export {
   getContractEndDate,
   POOL_FUNDING_TAG_LABEL,
   isPoolFundingContributor,
+  CGIAR_PORTFOLIO_BOX_FROM_YEAR,
+  getCgiarPortfolioContribution,
+  shouldRenderCgiarPortfolioBox,
   getContractLeverDisplay,
   getContributorLeversExcludingPrimary,
   getContributionSdgs,
