@@ -55,26 +55,36 @@ export function shouldRenderInnovationDetails(
   );
 }
 
+/** Selected innovation nature name (definition comes separately, see getInnovationNatureDefinition). */
 export function getInnovationNatureDisplay(
   payload: InnovationDetailsPayload,
 ): string | null {
-  const fromObject = payload.innovation_nature?.name?.trim();
-  if (fromObject) {
-    const definition = payload.innovation_nature?.definition?.trim();
-    return definition ? `${fromObject} — ${definition}` : fromObject;
-  }
-  return resolvePayloadLabel(payload.innovation_nature_label);
+  return (
+    resolvePayloadLabel(payload.innovation_nature?.name) ??
+    resolvePayloadLabel(payload.innovation_nature_label)
+  );
 }
 
+export function getInnovationNatureDefinition(
+  payload: InnovationDetailsPayload,
+): string | null {
+  return resolvePayloadLabel(payload.innovation_nature?.definition);
+}
+
+/** Selected innovation type name (definition comes separately, see getInnovationTypeDefinition). */
 export function getInnovationTypeDisplay(
   payload: InnovationDetailsPayload,
 ): string | null {
-  const fromObject = payload.innovation_type?.name?.trim();
-  if (fromObject) {
-    const definition = payload.innovation_type?.definition?.trim();
-    return definition ? `${fromObject} — ${definition}` : fromObject;
-  }
-  return resolvePayloadLabel(payload.innovation_type_label);
+  return (
+    resolvePayloadLabel(payload.innovation_type?.name) ??
+    resolvePayloadLabel(payload.innovation_type_label)
+  );
+}
+
+export function getInnovationTypeDefinition(
+  payload: InnovationDetailsPayload,
+): string | null {
+  return resolvePayloadLabel(payload.innovation_type?.definition);
 }
 
 export function shouldRenderNewOrImprovedVariety(
@@ -186,14 +196,6 @@ export function shouldRenderActors(
     shouldRenderAnticipatedUsersExpanded(payload) &&
     hasArrayItems(payload?.actors)
   );
-}
-
-export function getActorNumberLabel(index: number): string {
-  return `ACTOR #${index + 1}`;
-}
-
-export function getOrganizationNumberLabel(index: number): string {
-  return `ORGANIZATION #${index + 1}`;
 }
 
 /** PDF of a "Tools often used together" result, when the backend sends a valid http(s) URL. */
@@ -721,18 +723,27 @@ export function shouldRenderExpansionAdaptationDetails(
   );
 }
 
+export interface InnovationDetailsRow {
+  label: string;
+  value: string;
+  /** Catalog definition, shown on its own line under the selected value. */
+  description?: string | null;
+}
+
 export function getInnovationDetailsPlainRows(
   payload: InnovationDetailsPayload,
-): { label: string; value: string }[] {
-  const rows: { label: string; value: string | null }[] = [
+): InnovationDetailsRow[] {
+  const rows: { label: string; value: string | null; description?: string | null }[] = [
     { label: "Short title", value: resolvePayloadLabel(payload.short_title) },
     {
       label: "Innovation nature",
       value: getInnovationNatureDisplay(payload),
+      description: getInnovationNatureDefinition(payload),
     },
     {
       label: "Innovation type",
       value: getInnovationTypeDisplay(payload),
+      description: getInnovationTypeDefinition(payload),
     },
   ];
 
@@ -753,7 +764,7 @@ export function getInnovationDetailsPlainRows(
     });
   }
 
-  return rows.filter((row): row is { label: string; value: string } =>
+  return rows.filter((row): row is InnovationDetailsRow =>
     hasText(row.value),
   );
 }
