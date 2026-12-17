@@ -39,10 +39,7 @@ export default function PolicyChangeTemplate({ data }: Readonly<TemplateProps>) 
       <ResultsPartnersSection data={payload?.results_partners} />
       <GeographicScopeSection data={payload?.geographic_scope} />
       <EvidenceSection data={payload?.evidence} />
-      <CgiarPortfolioContributionSection
-        data={payload?.alliance_alignment}
-        reportingYear={general?.year}
-      />
+      <CgiarPortfolioContributionSection data={payload?.alliance_alignment} />
     </PageShell>
   );
 }

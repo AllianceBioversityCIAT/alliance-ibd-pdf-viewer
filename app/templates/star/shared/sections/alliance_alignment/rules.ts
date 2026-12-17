@@ -251,9 +251,6 @@ function readFlag(value: unknown): boolean | null {
   return null;
 }
 
-/** "Contributing to CGIAR Portfolio" box: only for results reported from this year on. */
-export const CGIAR_PORTFOLIO_BOX_FROM_YEAR = 2026;
-
 /**
  * Whether the result is marked as contributing to the CGIAR Portfolio.
  * Result-level `is_pool_funding_contributor` wins; otherwise true when any contract is flagged,
@@ -302,18 +299,10 @@ export function getCgiarSciencePrograms(
   return [...new Set(source.map(formatScienceProgram).filter((v): v is string => !!v))];
 }
 
-/** Reporting year as a number ("2026" → 2026), or null. */
-function toYear(value: unknown): number | null {
-  const n = typeof value === "number" ? value : Number(String(value ?? "").trim());
-  return Number.isInteger(n) && n > 0 ? n : null;
-}
-
+/** The box shows whenever there is contribution data, whatever the result year. */
 export function shouldRenderCgiarPortfolioBox(
   payload: AllianceAlignmentPayload | null | undefined,
-  reportingYear: unknown,
 ): boolean {
-  const year = toYear(reportingYear);
-  if (year === null || year < CGIAR_PORTFOLIO_BOX_FROM_YEAR) return false;
   return getCgiarPortfolioContribution(payload) !== null;
 }
 

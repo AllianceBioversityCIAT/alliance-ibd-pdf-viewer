@@ -229,7 +229,7 @@
           "used_in": [
             "Alliance Alignment — Contributing Projects"
           ],
-          "description": "Active contracts (is_active !== false). is_primary shows the PRIMARY badge and sorts first. is_pool_funding_contributor (boolean) drives the 'Contributing to CGIAR Portfolio' box at the end of the PDF (2026+ results); cgiar_science_program ({ code, name } or label, e.g. SP02 - Sustainable Farming) on flagged contracts is listed there as the mapped SP/A. A result-level alliance_alignment.cgiar_science_programs list wins when sent. contract_status is not shown. Agresso data may come flat or nested in `agresso_contract`.",
+          "description": "Active contracts (is_active !== false). is_primary shows the PRIMARY badge and sorts first. is_pool_funding_contributor (boolean) drives the 'Contributing to CGIAR Portfolio' box at the end of the PDF (shown whenever the flag is sent, any year); cgiar_science_program ({ code, name } or label, e.g. SP02 - Sustainable Farming) on flagged contracts is listed there as the mapped SP/A. A result-level alliance_alignment.cgiar_science_programs list wins when sent. contract_status is not shown. Agresso data may come flat or nested in `agresso_contract`.",
           "example": [
             {
               "contract_id": "A1048",
