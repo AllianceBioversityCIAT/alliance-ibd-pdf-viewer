@@ -15,6 +15,13 @@
   - `shouldRenderCgiarPortfolioBox`: `general_information.year >= CGIAR_PORTFOLIO_BOX_FROM_YEAR` (2026) and a non-null value.
 - **Status**: this was not intended. The `inn_dev` template did not pass `status` to `PageShell`, which `cap_sharing` and `policy_change` already did. Fixed, and the inn_dev demo now has a status ("Submitted").
 
+## SP/A mapped (Fabio's amendment)
+
+- When the answer is Yes, the box adds "Mapped Science Program / Accelerator: SP02 - Sustainable Farming".
+- Source: `alliance_alignment.cgiar_science_programs` (result-level list) wins. Otherwise each flagged contract's `contracts[].cgiar_science_program`. Either can be `{ code, name }` or a plain label. Values are deduplicated and joined with "; ".
+- With No, or with no SP/A data, the line is hidden.
+- STAR does not send this yet: the backend must add it. The policy demo has SP02 on contract A1048.
+
 ## Decisions
 
 - "Only for 2026 results" is implemented as year **2026 or later**, because the CGIAR portfolio runs 2026–2030. For exactly 2026, change the check in `shouldRenderCgiarPortfolioBox`.

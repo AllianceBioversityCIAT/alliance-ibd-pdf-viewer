@@ -21,6 +21,12 @@ export interface PortfolioInfo {
   end_year?: number | string | null;
 }
 
+/** CGIAR Science Program or Accelerator (SP/A), e.g. `{ code: "SP02", name: "Sustainable Farming" }`. */
+export interface CgiarScienceProgram {
+  code?: string | null;
+  name?: string | null;
+}
+
 export interface ContractLever {
   full_name?: string;
   short_name?: string;
@@ -45,8 +51,10 @@ export interface Contract {
   end_date?: string;
   endDateGlobal?: string;
   levers?: ContractLever;
-  /** True when the contract contributes to the CGIAR Portfolio (pool funding). Shows the "Contributing to CGIAR Portfolio" tag. */
+  /** True when the contract contributes to the CGIAR Portfolio (pool funding). Drives the box at the end of the PDF. */
   is_pool_funding_contributor?: boolean | number | string | null;
+  /** CGIAR Science Program / Accelerator this contract is mapped to (object or plain label, e.g. "SP02 - Sustainable Farming"). */
+  cgiar_science_program?: CgiarScienceProgram | string | null;
   /** STAR may nest the Agresso row (TypeORM relation) — flattened in rules.ts */
   agresso_contract?: Partial<Contract> | null;
 }
@@ -167,6 +175,8 @@ export interface GetAllianceAlignment {
   contracts?: Contract[];
   /** Optional result-level "Contributing to CGIAR Portfolio" flag. When absent, derived from contracts. */
   is_pool_funding_contributor?: boolean | number | string | null;
+  /** Optional result-level SP/A list. When absent, taken from the flagged contracts' `cgiar_science_program`. */
+  cgiar_science_programs?: (CgiarScienceProgram | string)[] | null;
 
   /** Contribution to SDG — every indicator except OICR (5) */
   result_sdgs?: GetSdgs[];
