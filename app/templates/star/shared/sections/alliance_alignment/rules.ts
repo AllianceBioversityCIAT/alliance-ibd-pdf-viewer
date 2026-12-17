@@ -273,6 +273,35 @@ export function getCgiarPortfolioContribution(
   return flags.some(Boolean);
 }
 
+function formatScienceProgram(value: unknown): string | null {
+  if (typeof value === "string") return text(value);
+  if (!value || typeof value !== "object") return null;
+  const { code, name } = value as { code?: unknown; name?: unknown };
+  const parts = [text(code), text(name)].filter(Boolean);
+  return parts.length > 0 ? parts.join(" - ") : null;
+}
+
+/**
+ * SP/A the result is mapped to, shown in the CGIAR Portfolio box when the answer is Yes.
+ * Result-level `cgiar_science_programs` wins; otherwise each flagged contract's `cgiar_science_program`.
+ * Deduplicated, in payload order.
+ */
+export function getCgiarSciencePrograms(
+  payload: AllianceAlignmentPayload | null | undefined,
+): string[] {
+  if (!payload || typeof payload !== "object") return [];
+  const fromResult = Array.isArray(payload.cgiar_science_programs)
+    ? payload.cgiar_science_programs
+    : [];
+  const source =
+    fromResult.length > 0
+      ? fromResult
+      : (Array.isArray(payload.contracts) ? payload.contracts : [])
+          .filter((c) => c && typeof c === "object" && readFlag(c.is_pool_funding_contributor) === true)
+          .map((c) => c.cgiar_science_program);
+  return [...new Set(source.map(formatScienceProgram).filter((v): v is string => !!v))];
+}
+
 /** Reporting year as a number ("2026" → 2026), or null. */
 function toYear(value: unknown): number | null {
   const n = typeof value === "number" ? value : Number(String(value ?? "").trim());
