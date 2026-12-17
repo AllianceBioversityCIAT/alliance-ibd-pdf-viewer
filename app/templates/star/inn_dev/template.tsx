@@ -43,10 +43,7 @@ export default function InnDevTemplate({ data }: Readonly<TemplateProps>) {
         data={payload?.ip_rights}
         indicatorId={general?.indicator_id}
       />
-      <CgiarPortfolioContributionSection
-        data={payload?.alliance_alignment}
-        reportingYear={general?.year}
-      />
+      <CgiarPortfolioContributionSection data={payload?.alliance_alignment} />
     </PageShell>
   );
 }

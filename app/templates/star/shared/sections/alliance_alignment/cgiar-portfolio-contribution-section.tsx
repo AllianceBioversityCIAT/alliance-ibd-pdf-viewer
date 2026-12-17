@@ -13,16 +13,13 @@ const CONTENT_WIDTH_CLASS = "w-full max-w-[521px]";
 
 interface CgiarPortfolioContributionSectionProps {
   data: AllianceAlignmentPayload | null | undefined;
-  /** general_information.year — the box only shows for 2026+ results. */
-  reportingYear: unknown;
 }
 
 /** Separate box at the end of the PDF: is the result marked as contributing to the CGIAR Portfolio? */
 export function CgiarPortfolioContributionSection({
   data,
-  reportingYear,
 }: Readonly<CgiarPortfolioContributionSectionProps>) {
-  if (!shouldRenderCgiarPortfolioBox(data, reportingYear)) return null;
+  if (!shouldRenderCgiarPortfolioBox(data)) return null;
   const contributes = getCgiarPortfolioContribution(data) === true;
   const sciencePrograms = contributes ? getCgiarSciencePrograms(data) : [];
 

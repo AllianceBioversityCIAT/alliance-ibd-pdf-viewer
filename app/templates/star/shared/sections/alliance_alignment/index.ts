@@ -52,7 +52,6 @@ export {
   getContractEndDate,
   POOL_FUNDING_TAG_LABEL,
   isPoolFundingContributor,
-  CGIAR_PORTFOLIO_BOX_FROM_YEAR,
   getCgiarPortfolioContribution,
   getCgiarSciencePrograms,
   shouldRenderCgiarPortfolioBox,
